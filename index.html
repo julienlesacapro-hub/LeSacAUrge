@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/styles.css?v=1.3.1">
+  <link rel="stylesheet" href="css/styles.css?v=1.3.2">
 </head>
 <body>
   <div class="sticky-head" id="stickyHead">
@@ -220,7 +220,8 @@
       <section class="set-block">
         <h3>Lexique médical intégré</h3>
         <label class="check"><input type="checkbox" id="dMedFix"> Corriger la dictée avec le lexique médical (accents, sigles, médicaments, mots coupés)</label>
-        <label class="check"><input type="checkbox" id="dDefBubble"> Afficher la définition d'un mot sélectionné</label>
+        <label class="check"><input type="checkbox" id="dDefBubble"> Dictionnaire des définitions (bulle sur un mot sélectionné et bouton « Définition »)</label>
+        <p class="hint">Désactivé par défaut sur téléphone ; cochez pour l'activer.</p>
         <label class="check"><input type="checkbox" id="dDefOnline"> Chercher les définitions en ligne (Wiktionnaire, Wikipédia) : seul le mot est envoyé</label>
         <p class="hint" id="medStats"></p>
       </section>
@@ -371,17 +372,17 @@
     </div>
   </dialog>
 
-  <script src="js/config.js?v=1.3.1"></script>
-  <script src="js/data.js?v=1.3.1"></script>
-  <script src="js/vendor/qrcode.js?v=1.3.1"></script>
-  <script src="js/sync.js?v=1.3.1"></script>
-  <script src="js/lexique.js?v=1.3.1"></script>
-  <script src="js/lexique-medical.js?v=1.3.1"></script>
-  <script src="js/definitions.js?v=1.3.1"></script>
-  <script src="js/pipeline.js?v=1.3.1"></script>
-  <script src="js/speech.js?v=1.3.1"></script>
-  <script src="js/app.js?v=1.3.1"></script>
-  <script src="js/dictee.js?v=1.3.1"></script>
+  <script src="js/config.js?v=1.3.2"></script>
+  <script src="js/data.js?v=1.3.2"></script>
+  <script src="js/vendor/qrcode.js?v=1.3.2"></script>
+  <script src="js/sync.js?v=1.3.2"></script>
+  <script src="js/lexique.js?v=1.3.2"></script>
+  <script src="js/lexique-medical.js?v=1.3.2"></script>
+  <script src="js/definitions.js?v=1.3.2"></script>
+  <script src="js/pipeline.js?v=1.3.2"></script>
+  <script src="js/speech.js?v=1.3.2"></script>
+  <script src="js/app.js?v=1.3.2"></script>
+  <script src="js/dictee.js?v=1.3.2"></script>
   <script>
     /* Filet de securite : si l'application n'a pas demarre (fichiers de versions
        differentes en cache apres une mise a jour), on vide le cache de
