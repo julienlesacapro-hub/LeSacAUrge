@@ -638,3 +638,5 @@ body.dragging-out .drag-h, body.dragging-out .evo-drag, body.dragging-out .drag-
   .evo-head .evo-copy { padding: 4px 8px; }
   .evo-state { font-size: 11px; }
 }
+
+.dock-btn[hidden] { display: none; }

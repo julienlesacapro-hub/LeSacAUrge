@@ -73,7 +73,7 @@ copie en **texte brut** d'un clic dans le logiciel d'observation.
 - **Vérification** orthographe et grammaire de l'encart (bouton « Vérifier » de chaque encart ou de
   la barre de dictée) avec LanguageTool ; les termes médicaux et le dictionnaire personnel ne sont pas
   signalés ; « Ajouter au dictionnaire ».
-- **Définitions** : sélectionner un mot (ou bouton « Définition ») ; abréviations et médicaments
+- **Définitions** (désactivables dans les réglages ; désactivées par défaut sur téléphone) : sélectionner un mot (ou bouton « Définition ») ; abréviations et médicaments
   intégrés (hors ligne), autres mots par Wiktionnaire puis Wikipédia (seul le mot est envoyé).
 - **Glisser-déposer vers un autre logiciel** (texte brut, toujours une copie) : poignée de chaque
   encart, poignée de chaque entrée d'évolution, « Glisser » de la barre de dictée pour l'observation

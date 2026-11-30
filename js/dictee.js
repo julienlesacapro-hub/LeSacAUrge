@@ -26,12 +26,21 @@
   const KEY_KEY = 'lsau.apikey'; // cle d'API : jamais synchronisee
   const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const storedD = (() => { try { return JSON.parse(lsGet(SET_KEY)) || {}; } catch (e) { return {}; } })();
   const D = Object.assign({
     engine: 'auto', cloudProvider: 'mistral', cloudEndpoint: '', cloudModel: '',
     autoCap: true, medFix: true, defBubble: true, defOnline: true,
     ltUrl: CFG.languageToolUrl || 'https://api.languagetool.org/v2/check', ltPicky: false, ltConsent: false
-  }, (() => { try { return JSON.parse(lsGet(SET_KEY)) || {}; } catch (e) { return {}; } })());
+  }, storedD);
   const saveD = () => lsSet(SET_KEY, JSON.stringify(D));
+  /* Dictionnaire des definitions : desactive par defaut sur telephone (ecran etroit et
+     tactile), active ailleurs ; le choix fait dans les reglages est toujours respecte. */
+  const isPhone = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) &&
+    Math.min(screen.width || 9999, screen.height || 9999) < 600;
+  if (!storedD.defChosen) {
+    if (storedD.defBubble === false) D.defChosen = true; // desactive a la main avant cette version
+    else D.defBubble = !isPhone;
+  }
   // Texte brut : pas d'espaces insecables ni d'apostrophe typographique
   const textOpts = () => ({ nbsp: false, autoCap: D.autoCap, typoApos: false });
 
@@ -1053,6 +1062,14 @@
     showDefinition(w);
   });
   $('#defClose').addEventListener('click', hideBubble);
+  // Dictionnaire desactive : ni bulle ni bouton « Définition »
+  function applyDefUI() {
+    $('#defBtn').hidden = !D.defBubble;
+    const on = $('#dDefOnline');
+    if (on) on.disabled = !D.defBubble;
+    if (!D.defBubble) hideBubble();
+  }
+  applyDefUI();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideBubble(); closeSnipMenu(); } });
   document.addEventListener('input', e => { if (isTargetable(e.target) && !bubble.hidden) hideBubble(); });
 
@@ -1104,6 +1121,7 @@
     $('#dMedFix').checked = D.medFix;
     $('#dDefBubble').checked = D.defBubble;
     $('#dDefOnline').checked = D.defOnline;
+    $('#dDefOnline').disabled = !D.defBubble;
     const list = snippetList();
     $('#snipSummary').textContent = list.length + ' texte' + (list.length > 1 ? 's' : '') + ' type' + (list.length > 1 ? 's' : '') + (list.length ? ' : ' + list.map(x => '« ' + x.name + ' »').join(', ') : '');
     $('#medStats').textContent = (MEDDATA.terms || []).length ? MEDDATA.terms.length.toLocaleString('fr-FR') + ' termes, ' +
@@ -1121,7 +1139,7 @@
   $('#dCloudKey').addEventListener('change', e => { lsSet(KEY_KEY, e.target.value.trim()); renderStatus(); $('#dEngineInfo').textContent = engineInfo(); });
   $('#dCap').addEventListener('change', e => { D.autoCap = e.target.checked; saveD(); });
   $('#dMedFix').addEventListener('change', e => { D.medFix = e.target.checked; saveD(); recompile(); });
-  $('#dDefBubble').addEventListener('change', e => { D.defBubble = e.target.checked; saveD(); if (!e.target.checked) hideBubble(); });
+  $('#dDefBubble').addEventListener('change', e => { D.defBubble = e.target.checked; D.defChosen = true; saveD(); applyDefUI(); });
   $('#dDefOnline').addEventListener('change', e => { D.defOnline = e.target.checked; saveD(); });
   $('#dLtUrl').addEventListener('change', e => { D.ltUrl = e.target.value.trim(); D.ltConsent = false; saveD(); });
   $('#dLtPicky').addEventListener('change', e => { D.ltPicky = e.target.checked; saveD(); });
